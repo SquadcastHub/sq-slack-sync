@@ -2,6 +2,7 @@ from __future__ import annotations
 from typing import List, Optional, Union
 import logging
 import httpx
+import env
 from pydantic import BaseModel, Field
 from typing import List
 
@@ -89,6 +90,7 @@ class SlackClient(httpx.AsyncClient):
         super().__init__(
             auth=self.auth, 
             base_url=self.base_api_url, 
+            headers={"User-Agent": env.USER_AGENT},
             timeout=httpx.Timeout(self.timeout_seconds)
         )
 

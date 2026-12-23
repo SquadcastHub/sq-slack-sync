@@ -34,3 +34,6 @@ def get(name: str, default: Optional[str] = None) -> str:
         logger.error(f"Required environment variable {name} is not set")
         sys.exit(2)
     return val
+
+
+USER_AGENT = get("USER_AGENT", default="sq-slack-sync/1.0")
