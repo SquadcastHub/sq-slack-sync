@@ -34,3 +34,8 @@ def get(name: str, default: Optional[str] = None) -> str:
         logger.error(f"Required environment variable {name} is not set")
         sys.exit(2)
     return val
+
+
+# User-Agent sent on every outbound HTTP request. Cloudflare in front of the
+# Squadcast APIs can reject requests that carry a generic library User-Agent.
+USER_AGENT = get("USER_AGENT", default="sq-slack-sync/1.0")

@@ -191,7 +191,7 @@ class SquadcastClient(httpx.AsyncClient):
             
             auth_resp = httpx.get(
                 auth_url,
-                headers={"X-Refresh-Token": refresh_token},
+                headers={"X-Refresh-Token": refresh_token, "User-Agent": env.USER_AGENT},
                 timeout=self.timeout_seconds
             )
 
@@ -213,6 +213,7 @@ class SquadcastClient(httpx.AsyncClient):
             super().__init__(
                 auth=self.auth, 
                 base_url=api_base_url,
+                headers={"User-Agent": env.USER_AGENT},
                 timeout=httpx.Timeout(self.timeout_seconds)
             )
         except httpx.HTTPError as e:
